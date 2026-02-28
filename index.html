@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cross It</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+        /* 弹窗遮罩层 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 弹窗主体 */
+        .modal-content {
+            width: 350px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            padding: 8px 20px;
+            margin: 10px 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+        }
+
+        .btn-login {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+        }
+
+        /* 错误提示样式 */
+        .error-tip {
+            color: #dc3545;
+            font-size: 12px;
+            height: 16px;
+            margin: 5px 0;
+            display: none;
+        }
+
+        /* 登录状态提示 */
+        .login-status {
+            margin: 20px;
+            font-size: 16px;
+            color: #28a745;
+        }
+
+        .nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;   /* 垂直居中 */
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 20px;             /* 元素间距 */
+}
+
+.menu span {
+  cursor: pointer;
+}
+
+.nav-login {
+  padding: 6px 16px;
+  margin: 0;
+}
+    </style>
+
+</head>
+
+<body>
+
+<!-- 导航栏 -->
+<header style="background:#333;">
+  <div class="nav">
+    <div class="logo">Cross It</div>
+
+    <div class="menu">
+      <span>Home</span>
+      <span>Category</span>
+      <span>ESG Plan</span>
+      <span id="cartBtn">Cart (0)</span>
+
+      <!-- 登录按钮 -->
+      <button id="loginBtn" class="btn btn-login nav-login">Login</button>
+    </div>
+  </div>
+</header>
+
+<!-- 登录状态提示（移出导航栏） -->
+<!-- <div class="login-status" id="loginStatus" style="background-color: #333;"></div> -->
+
+<!-- 弹窗（必须放在body最外层） -->
+<!-- <div class="modal-overlay" id="loginModal" style="background-color: #333;">
+  <div class="modal-content">
+    <h3>User Login</h3>
+    <div class="error-tip" id="errorTip"></div>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button class="btn btn-login" onclick="login()">Confirm</button>
+    <button class="btn btn-cancel" id="cancelBtn">Cancel</button>
+  </div>
+</div> -->
+
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-content">
+    <!-- 新增modalTitle id -->
+    <h3 id="modalTitle">User Login</h3>
+    <div class="error-tip" id="errorTip"></div>
+    
+    <!-- 新增loginForm包裹表单 -->
+    <div id="loginForm" class="input-group">
+      <input type="text" id="username" placeholder="请输入用户名" style="width: 80%; padding: 8px; margin: 10px 0;">
+      <input type="password" id="password" placeholder="请输入密码" style="width: 80%; padding: 8px; margin: 10px 0;">
+    </div>
+    
+    <!-- 新增已登录提示 -->
+    <div id="loggedInTip" style="display: none; color: green; font-size: 16px; margin: 20px 0;">
+      You have successfully logged in
+    </div>
+
+    <!-- 新增btnGroup包裹按钮 -->
+    <div id="btnGroup" class="float-btn-group">
+      <button class="btn btn-login" onclick="login()">log in</button>
+      <button class="btn btn-cancel" id="cancelBtn">cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="carousel">
+  <div class="slide active" style="background-image: url('image/banner-flash.jpg');">
+    <h1>Let every good product stand the test of time.</h1>
+    <p>Cross-border inventory × Brand discounts</p>
+  </div>
+  <div class="slide" style="background-image: url('image/bannerone.jpg');">
+    <h1>ESG environmental protection plan
+</h1>
+    <p>Top options for reducing your carbon footprint</p>
+  </div>
+  <div class="slide" style="background-image: url('image/box.png');">
+    <h1>ESG blind boxes</h1>
+    <p>Reduce inventory waste · Promote circular economy</p>
+  </div>
+</div>
+
+<!-- 核心分块 -->
+<section class="top-block">
+
+  <div class="hot-sale">
+    <!-- <h2>Hot Sale</h2> -->
+  <h2><a href="flash.html" style="font-size:larger; color: rgb(0, 0, 0);float:top">click here for flash sale</a></h2>
+    <div class="scroll-box">
+      <div class="item" > 
+        <!-- onclick="goDetail('Fashion Jacket', 89)" -->
+        <img src="image/trousers.png"/>
+        <p>Pants - $89</p>
+      </div>
+      <div class="item" >
+        <!-- onclick="goDetail('Sneakers', 59)" -->
+        <img src="image/snaeker.png" />
+        <p>Sneakers - $59</p>
+      </div>    
+    </div>
+  </div>
+
+  <div class="blind-box">
+    <h2>ESG Mystery Box</h2>
+    <img src="https://picsum.photos/400/300?random=4" />
+<button onclick="window.location.href='box.html'">Open Now</button>
+  </div>
+
+</section>
+
+<!-- 商品网格 -->
+<section class="product-grid">
+  <h2>Recommended</h2>
+  <div class="grid">
+    <div class="card" onclick="goDetail('Vintage Coat', 120)">
+       <img src="image/coat.png">
+      <p>Vintage Coat</p>
+      <span>$120</span>
+    </div>
+    <div class="card" onclick="goDetail('Casual Shirt', 45)">
+       <img src="image/shirt.png">
+      <p>Casual Shirt</p>
+      <span>$45</span>
+    </div>
+  </div>
+</section>
+
+<!-- ESG成果 -->
+<section class="esg">
+  <h2>ESG Impact</h2>
+  <div class="impact">
+    <div>🌱 Reduced Waste: 32,000 items</div>
+    <div>🌍 Carbon Saved: 18 Tons</div>
+    <div>🌳 Trees Planted: 2,300</div>
+  </div>
+</section>
+
+<script src="js/main.js"></script>
+<script>
+//    // 全局登录状态（从localStorage读取，跨页面保留）
+// let isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+// let cartCount = 0;
+
+// // 获取元素（做容错处理，避免页面不存在元素报错）
+// const loginBtn = document.getElementById('loginBtn') || null;
+// const loginModal = document.getElementById('loginModal') || null;
+// const cancelBtn = document.getElementById('cancelBtn') || null;
+// const errorTip = document.getElementById('errorTip') || null;
+// const loginStatus = document.getElementById('loginStatus') || null;
+// const usernameInput = document.getElementById('username') || null;
+// const passwordInput = document.getElementById('password') || null;
+
+// // 仅在登录页（有loginBtn）执行弹窗逻辑
+// if (loginBtn && loginModal) {
+//     // 点击登录按钮显示弹窗（已登录则提示）
+//     loginBtn.addEventListener('click', function() {
+//         if (isLoggedIn) {
+//             loginStatus.textContent = "你已登录，无需重复登录！";
+//             return;
+//         }
+//         loginModal.style.display = 'flex';
+//         // 清空上次的错误提示和输入内容
+//         if (errorTip) errorTip.style.display = 'none';
+//         if (usernameInput) usernameInput.value = '';
+//         if (passwordInput) passwordInput.value = '';
+//     });
+
+//     // 取消按钮关闭弹窗
+//     if (cancelBtn) {
+//         cancelBtn.addEventListener('click', function() {
+//             loginModal.style.display = 'none';
+//             if (errorTip) errorTip.style.display = 'none';
+//         });
+//     }
+
+//     // 点击遮罩层关闭弹窗
+//     loginModal.addEventListener('click', function(e) {
+//         if (e.target === loginModal) {
+//             loginModal.style.display = 'none';
+//             if (errorTip) errorTip.style.display = 'none';
+//         }
+//     });
+// }
+
+// // 智能登录函数（修复后唯一的login函数）
+// function login() {
+//     // 容错：避免product.html调用login()报错
+//     if (!usernameInput || !passwordInput) return;
+    
+//     // 1. 获取输入值并去除首尾空格
+//     const username = usernameInput.value.trim();
+//     const password = passwordInput.value.trim();
+
+//     // 2. 表单验证（智能校验）
+//     if (!username) {
+//         showError("请输入用户名！");
+//         return;
+//     }
+//     if (!password) {
+//         showError("请输入密码！");
+//         return;
+//     }
+//     if (password.length < 6) {
+//         showError("密码长度不能少于6位！");
+//         return;
+//     }
+
+//     // 3. 登录成功逻辑（持久化状态）
+//     isLoggedIn = true;
+//     // 关键：把登录状态存到localStorage，跨页面保留
+//     localStorage.setItem('isLoggedIn', 'true');
+    
+//     loginModal.style.display = "none";
+//     if (loginStatus) {
+//         loginStatus.textContent = `欢迎你，${username}！登录成功`;
+//         // 3秒后清空登录提示
+//         setTimeout(() => {
+//             loginStatus.textContent = '';
+//         }, 3000);
+//     }
+//     alert("Login Success");
+// }
+
+// // 错误提示辅助函数
+// function showError(message) {
+//     if (!errorTip) return;
+//     errorTip.textContent = message;
+//     errorTip.style.display = 'block';
+//     // 5秒后自动隐藏错误提示
+//     setTimeout(() => {
+//         errorTip.style.display = 'none';
+//     }, 5000);
+// }
+
+// // 商品详情页跳转
+// function goDetail(name, price){
+//     localStorage.setItem("productName", name);
+//     localStorage.setItem("productPrice", price);
+//     window.location.href="product.html";
+// }
+
+// // 加载商品详情
+// function loadProduct(){
+//     let name = localStorage.getItem("productName");
+//     let price = localStorage.getItem("productPrice");
+
+//     const productNameEl = document.getElementById("productName");
+//     const productPriceEl = document.getElementById("productPrice");
+//     const esgContributionEl = document.getElementById("esgContribution");
+    
+//     if (productNameEl) productNameEl.innerText = name || '未知商品';
+//     if (productPriceEl) productPriceEl.innerText = "Price: $" + (price || 0);
+//     if (esgContributionEl) {
+//         let carbon = (price * 0.05).toFixed(2);
+//         esgContributionEl.innerText = "This purchase reduces carbon emission by " + carbon + " kg";
+//     }
+// }
+
+// // 加入购物车（正确识别登录状态）
+// function addToCart(){
+//     // 实时从localStorage读取状态，确保最新
+//     isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+    
+//     if(!isLoggedIn){
+//         alert("Please login first");
+//         window.location.href="index.html";
+//     }else{
+//         cartCount++;
+//         alert("Added to Cart");
+//     }
+// }
+
+
+</script>
+</html>

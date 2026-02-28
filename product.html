@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Product Detail</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+
+<!-- <style>
+    /* 给整个页面设置背景图片 */
+body {
+    /* 核心：指定背景图片路径 */
+    background-image: url("image/box.png"); 
+    /* 可选优化：让图片覆盖整个页面 */
+    background-size: cover; 
+    /* 可选优化：图片固定，滚动页面不移动 */
+    background-attachment: fixed; 
+    /* 可选优化：图片居中显示 */
+    background-position: center; 
+    /* 可选优化：避免图片重复 */
+    background-repeat: no-repeat; 
+    /* 可选：背景图片加载失败时的备用颜色 */
+    background-color: #f5f5f5; 
+}
+</style> -->
+</head>
+<body>
+
+<div class="detail">
+  <h1 id="productName"></h1>
+  <p id="productPrice"></p>
+  <p id="esgContribution"></p>
+  <button onclick="addToCart()">Add to Cart</button>
+
+  <!-- 核心格式：a标签 + href属性指定目标HTML文件路径 -->
+<div>
+    <a href="index.html">Return to home page</a>
+</div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  loadProduct();
+</script>
+</body>
+</html>
